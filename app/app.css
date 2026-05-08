@@ -1,0 +1,286 @@
+/* App-specific styles - Tailwind is imported in globals.css */
+
+/* @import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap'); */
+
+/* @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap'); */
+
+/* @import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+
+*{
+    font-family: "Lato", sans-serif;
+    font-weight: 500;
+  font-style: normal;
+} */
+html {
+  scroll-behavior: smooth;
+}
+.skeleton-box {
+  display: inline-block;
+  /* height: 1em; */
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-slate-300);
+}
+
+.skeleton-box::after {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    transform: translateX(-100%);
+    background-image: linear-gradient(90deg, rgba(255, 255, 255, 0) 0, rgba(255, 255, 255, 0.2) 20%, rgba(255, 255, 255, 0.5) 60%, rgba(255, 255, 255, 0));
+    -webkit-animation: shimmer 3s infinite;
+    animation: shimmer 3s infinite;
+    content: "";
+}
+
+@keyframes shimmer {
+	100% {
+		transform: translateX(100%);
+	}
+}
+
+
+/* -------------------- Print page common styles starts ----------------------------------------------------- */
+/* .print-page {
+	width: 100%;
+    position: absolute;
+    inset: 0;
+    z-index: 11111;
+    background: var(--clr-7);
+	height: fit-content;
+	min-height: 100vh;
+} */
+.table thead {
+    color: var(--clr-12);
+}
+/* -------------------- Print page common styles ends ----------------------------------------------------- */
+
+/* -------------------- Prescription starts ----------------------------------------------------- */
+
+.prescription table tr td {
+	/* line-height:1.5; */
+  margin-top: 0;
+}
+.prescription p {
+	font-size: 0.9rem;
+	margin-bottom: 0.5rem;
+}
+.prescription-footer {
+	padding: 20px 0 0;
+}
+@media print {
+	.prescription thead {display: table-header-group;} 
+	.prescription tfoot {display: table-footer-group;}
+	.prescription button {display: none;}
+}
+
+.A4page {
+	-webkit-print-color-adjust: exact;
+	print-color-adjust: exact;
+}
+
+.A4page {
+	width: 250mm;
+	min-height: 297mm;
+	margin: 0 auto 1rem;
+	border: 1px #D3D3D3 solid;
+	border-radius: 5px;
+	background: white;
+	box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+}
+/* @A4page {
+	size: A4;
+	margin: 0;
+} */
+.print-btn-box {
+	display: flex;
+	justify-content: space-between;
+	max-width: 250mm;
+	width: 100%;
+	padding: 1.8em 0 1em;
+}
+.print-button {
+	display: block;
+	white-space: nowrap;
+	font-weight: bold;
+}
+.shadow-1 {
+  box-shadow: rgba(50, 50, 93, 0.25) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;
+}
+
+@media print {
+	/* html, body {
+		width: 210mm;
+		height: 297mm;
+	} */
+	.A4page {
+		margin: 0 !important;
+		border: initial !important;
+		border-radius: initial !important;
+		width: initial !important;
+		min-height: initial !important;
+		box-shadow: initial !important;
+	}
+	.print-btn-box {
+		display: none !important;
+	}
+	.app-container > *:not(.app-content) {				
+		display: none;
+	}
+	body {-webkit-print-color-adjust: exact;}
+}
+
+/* -------------------- Prescription ends ----------------------------------------------------- */
+
+/* -------------------- Ivoice Print starts ----------------------------------------------------- */
+.invoice-print .table thead tr th {
+    white-space: nowrap;
+	border-bottom: 1px solid rgb(0 0 0 / 33%);
+}
+.invoice-print .table {
+    font-size: 0.9em;
+}
+/* -------------------- Ivoice Print ends ----------------------------------------------------- */
+
+/* 
+@theme {
+  --color-teal-50: var(--color-cyan-50);   
+  --color-teal-100: var(--color-cyan-100);  
+  --color-teal-200: var(--color-cyan-200);
+  --color-teal-300: var(--color-cyan-300);
+  --color-teal-400: var(--color-cyan-400);
+  --color-teal-500: var(--color-cyan-500);
+  --color-teal-600: var(--color-cyan-600);
+  --color-teal-700: var(--color-cyan-700);
+  --color-teal-800: var(--color-cyan-800);
+  --color-teal-900: var(--color-cyan-900);
+  --color-teal-950: var(--color-cyan-950);
+}
+@theme {
+  --color-blue-50: var(--color-green-50);   
+  --color-blue-100: var(--color-green-100);  
+  --color-blue-200: var(--color-green-200);
+  --color-blue-300: var(--color-green-300);
+  --color-blue-400: var(--color-green-400);
+  --color-blue-500: var(--color-green-500);
+  --color-blue-600: var(--color-green-600);
+  --color-blue-700: var(--color-green-700);
+  --color-blue-800: var(--color-green-800);
+  --color-blue-900: var(--color-green-900);
+  --color-blue-950: var(--color-green-950);
+} */
+
+@theme {
+  --color-primary-50: var(--color-blue-50);
+  --color-primary-100: var(--color-blue-100);
+  --color-primary-200: var(--color-blue-200);
+  --color-primary-300: var(--color-blue-300);
+  --color-primary-400: var(--color-blue-400);
+  --color-primary-500: var(--color-blue-500);
+  --color-primary-600: var(--color-blue-600);
+  --color-primary-700: var(--color-blue-700);
+  --color-primary-800: var(--color-blue-800);
+  --color-primary-900: var(--color-blue-900);
+  --color-primary-950: var(--color-blue-950);
+
+  --color-secondary-50: var(--color-cyan-50);
+  --color-secondary-100: var(--color-cyan-100);
+  --color-secondary-200: var(--color-cyan-200);
+  --color-secondary-300: var(--color-cyan-300);
+  --color-secondary-400: var(--color-cyan-400);
+  --color-secondary-500: var(--color-cyan-500);
+  --color-secondary-600: var(--color-cyan-600);
+  --color-secondary-700: var(--color-cyan-700);
+  --color-secondary-800: var(--color-cyan-800);
+  --color-secondary-900: var(--color-cyan-900);
+  --color-secondary-950: var(--color-cyan-950);
+}
+
+/* Company B */
+/* .theme-companyB {
+  --color-primary-50: var(--color-rose-50);
+  --color-primary-100: var(--color-rose-100);
+  --color-primary-200: var(--color-rose-200);
+  --color-primary-300: var(--color-rose-300);
+  --color-primary-400: var(--color-rose-400);
+  --color-primary-500: var(--color-rose-500);
+  --color-primary-600: var(--color-rose-600);
+  --color-primary-700: var(--color-rose-700);
+  --color-primary-800: var(--color-rose-800);
+  --color-primary-900: var(--color-rose-900);
+
+  --color-secondary-50: var(--color-emerald-50);
+  --color-secondary-100: var(--color-emerald-100);
+  --color-secondary-200: var(--color-emerald-200);
+  --color-secondary-300: var(--color-emerald-300);
+  --color-secondary-400: var(--color-emerald-400);
+  --color-secondary-500: var(--color-emerald-500);
+  --color-secondary-600: var(--color-emerald-600);
+  --color-secondary-700: var(--color-emerald-700);
+  --color-secondary-800: var(--color-emerald-800);
+  --color-secondary-900: var(--color-emerald-900);
+} */
+
+
+@layer utilities {
+  /* Hide scrollbar for Chrome, Safari and Opera */
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Hide scrollbar for IE, Edge and Firefox */
+  .scrollbar-hide {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  }
+}
+
+.float-label {
+  position: relative;
+}
+.float-label > label {
+  position: absolute;
+  top: -0.55rem;
+  left: 0.7rem;
+  background: white;
+  z-index: 1;
+  padding: 0 0.2rem;
+}
+.flatpickr-calendar {
+  box-shadow: rgba(50, 50, 93, 0.25) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px !important; 
+}
+
+.flatpickr-current-month {
+  font-size: 128% !important;
+}
+.flatpickr-current-month .flatpickr-monthDropdown-months,
+.flatpickr-current-month input.cur-year {
+  font-weight: 400 !important;
+}
+
+
+.hover-parent > .hover-child {
+  display: none;
+}
+.hover-parent:hover > .hover-child {
+  display: block !important;
+}
+
+@media (max-width: 992px) {
+  html {
+    font-size: 0.95rem;
+  }
+}
+
+/* React toastify start --------------- */
+
+.Toastify__toast-theme--light {
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+}
+
+/* React toastify ends --------------- */
