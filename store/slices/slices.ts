@@ -3,8 +3,83 @@ import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { requestStatusHandlers } from './statusHandler';
 import axios from 'axios';
 import { baseUrl, defaultId, dummyUser, rent, TAKEHOME_AGRO } from '@/constants';
-import { getCategoryRequiredFieldsOnly, getRequiredFields, uType } from '@/components/utils';
+// import { getCategoryRequiredFieldsOnly, getRequiredFields, uType } from '@/components/utils';
 import { getQueryParams } from '@/lib/queryUtils';
+
+// Redefining these just to overcome circular imports. ---------------------------------------------------------
+
+const getRequiredFields = (list=[]) => {
+  return list.map((i: any) => ({ 
+    PTR: i.PTR,
+    AutoId: i.AutoId,
+    Category: i.Category, 
+    CategoryName: i.CategoryName, 
+    SubCategoryId: i.SubCategoryId,
+    CompanyId: i.CompanyId,
+    Description: i.Description, 
+    DepartmentId: i.DepartmentId,
+    Discount: i.Discount,
+    DiscountPer: i.DiscountPer,
+    EXPDate: i.EXPDate,
+    ItemId: i.ItemId, 
+    ItemMRP: i.ItemMRP, 
+    PackSizeId: i.PackSizeId,
+    ItemPackSizeList: i.ItemPackSizeList, 
+    SRate: i.SRate, 
+    StockQty: i.StockQty, 
+    GroupName: i.GroupName, 
+    Parent: i.Parent, 
+    ParentDesc: i.ParentDesc, 
+    Technicalname: i.Technicalname,
+    sv_CostId: i.sv_CostId, 
+    itemmstr: i.itemmstr, 
+    LocationId: i.LocationId, 
+    ManufacturBY: i.ManufacturBY,
+    Unit: i.Unit,
+    UnitName: i.UnitName,
+    IsVisible: i.IsVisible, 
+    ItemCode: i.ItemCode, 
+    ItemImageURL: i.ItemImageURL,    
+    CGST: i.CGST,
+    SGST: i.SGST,
+    IGST: i.IGST, 
+    CGSTRATE: i.CGSTRATE, 
+    SGSTRATE: i.SGSTRATE,
+    IGSTRATE: i.IGSTRATE, 
+    Specification: i.Specification || '', 
+
+    LocationName: i.LocationName || '',
+    LocationItemId: i.LocationItemId,
+    count: 1,
+  }));
+}
+
+const getCategoryRequiredFieldsOnly = (list) => {
+
+  return list.map(i => ({ 
+    Parent: i.Parent,
+    ParentDesc: i.ParentDesc,
+    Text: i.ParentDesc,
+    Value: String(i.Parent),
+    ImageURL: i.ImageURL
+  }));
+}
+
+const uType = { 
+  MARKETBY: { title: 'MARKETBY', level: 55, description: 'Marketing Executive'}, 
+  SALESPOINT: { title: 'SALESPOINT', level: 56, description: 'Sales Executive'},
+  DOCTOR: { title: 'DOCTOR', level: 57, description: 'Doctor'}, 
+  PROVIDER: { title: 'PROVIDER', level: 58, description: 'Provider'}, 
+  REFERER: { title: 'PROVIDER', level: 58, description: 'Provider'},            // Not a mistake. REFERER is also a provider.
+  COLLECTOR: { title: 'COLLECTOR', level: 59, description: 'Collector'},
+  POLYCLINIC: { title: 'POLYCLINIC', level: 465464, description: 'Polyclinic'}, 
+  
+  PATIENT: { title: 'PATIENT', level: 60, description: 'Patient'}, 
+  RETAILER: { title: 'RETAILER', level: 60, description: 'Retailer'},
+  CUSTOMER: { title: 'CUSTOMER', level: 60, description: 'Customer'},
+};
+
+// Redefining these just to overcome circular imports. ---------------------------------------------------------
 
 const CID = getQueryParams('CID');
 const BedId = getQueryParams('BedId');
@@ -370,6 +445,7 @@ const modalsSlice = createSlice({
     ADD_MEMBER: { state: false, data: '' },
     TABLE_SELECTION: { state: false, data: '' },
     SAMPLE_COLLECTION: { state: false, data: '' },
+    LINK_SHARE_MODAL: { state: false, data: '' },
   },
   reducers: {
     setModal: (state, action: PayloadAction<ModalPayload>) => {

@@ -249,12 +249,12 @@ const LabTestCart = () => {
                                             <Package className="h-6 w-6" />
                                         </div>
                                         <div>
-                                            <h2 className="text-base sm:text-lg font-bold">LAB TESTS</h2>
-                                            <p className="text-slate-300 text-xs">{labTests.length} Tests Selected</p>
+                                            <h2 className="text-base sm:text-lg font-bold">CART OVERVIEW</h2>    {/* LAB TESTS */}
+                                            <p className="text-slate-300 text-xs">{labTests.length || 'No'} Products selected</p>     {/* Tests */}
                                         </div>
                                     </div>
 
-                                    <div className="flex flex-row flex-wrap sm:items-center gap-3">
+                                    {/* <div className="flex flex-row flex-wrap sm:items-center gap-3">
                                         <div className="flex items-center gap-2">
                                             <Clock className="h-4 w-4 text-white" />
                                             <span className="font-semibold text-white">Test Date</span>
@@ -267,7 +267,7 @@ const LabTestCart = () => {
                                                 options={{ dateFormat: "d/m/Y", disableMobile: true }}
                                             />
                                         </div>
-                                    </div>
+                                    </div> */}
 
                                 </div>
                             </div>
@@ -322,7 +322,7 @@ const LabTestCart = () => {
                                     <p className="text-center text-sm text-slate-400 py-4">Your cart is empty</p>
                                 )}
                                 
-                                {labTests.map((item: any) => (<ItemSummary data={item} />))}
+                                {labTests.map((item: any, index: number) => (<ItemSummary key={index} data={item} />))}
                                 {selectedMembershipCard?.AutoId ? <ItemSummary data={selectedMembershipCard} /> : null}
                             </div>
                             <div className="px-3 sm:px-5 space-y-2 sm:space-y-2.5">
@@ -350,7 +350,7 @@ const LabTestCart = () => {
                                 <button 
                                     onClick={handleCheckout} 
                                     disabled={disableCheckout}
-                                    className={`w-full py-2.5 sm:py-3 rounded-lg font-bold transition-all flex items-center justify-center gap-2 shadow-lg hover:shadow-xl ${disableCheckout ? 'bg-slate-300 text-slate-500 cursor-not-allowed' : 'bg-secondary-600 text-white hover:bg-secondary-700'}`}
+                                    className={`w-full py-2.5 sm:py-3 rounded-lg font-bold transition-all flex items-center justify-center gap-2 shadow-lg hover:shadow-xl ${disableCheckout ? 'bg-slate-300 text-slate-500 cursor-not-allowed' : 'bg-teal-600 text-white hover:bg-teal-700'}`}
                                 >
                                     PROCEED TO CHECKOUT
                                     <ArrowRight className="h-4 w-4" />

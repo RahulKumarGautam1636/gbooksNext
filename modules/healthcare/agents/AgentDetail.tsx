@@ -27,13 +27,13 @@ import { useFetch } from '@/components/utils';
 import { baseUrl } from '@/constants';
 
 export default function AgentDetail() {
-  const { agentId } = useParams();
+  const params = useParams();
+  const agentId = decodeURIComponent(params.agentId);
   const agent = getAgentById('medibridge');
-  console.log(agentId);
   
   const [partnersData, partnerLoading, partnerErr] = useFetch(`${baseUrl}/api/compmast/GetAllChildCompanies?CID=${'KuZ/n6rq%2BWwPTGNkjeF4xw=='}`, agentId);
   const partner = partnersData?.CompanyMasterList?.find((i: any) => i.EncCompanyId === agentId) || {};  
-  console.log(partner.COMPNAME);
+  console.log(agentId);
 
   const user = useSelector((i: RootState) => i.user);
   const isLoggedIn = useSelector((i: RootState) => i.isLoggedIn);

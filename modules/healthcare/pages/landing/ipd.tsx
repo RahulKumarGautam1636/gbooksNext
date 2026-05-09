@@ -10,7 +10,7 @@ const fadeUp: any = {
 };
 
 const IPDHero = () => (
-  <section className="relative pt-32 pb-24 px-6 lg:px-24 bg-white overflow-hidden min-h-[90vh] flex items-center">
+  <section className="relative pt-6 pb-10 px-6 lg:px-24 bg-white overflow-hidden min-h-[90vh] flex items-center">
     <div className="absolute inset-0 z-0 pointer-events-none">
       <div className="absolute inset-0 opacity-[0.3]" style={{ backgroundImage: `linear-gradient(#2dd4bf 1px, transparent 1px), linear-gradient(to right, #2dd4bf 1px, transparent 1px)`, backgroundSize: "40px 40px" }} />
       <div className="absolute top-0 right-0 w-175 h-175 bg-teal-50/80 rounded-full blur-3xl -translate-y-1/4 translate-x-1/3" />
@@ -86,14 +86,14 @@ const features = [
 const IPDFeatures = () => (
   <section className="py-24 px-6 lg:px-8 bg-white">
     <div className="max-w-7xl mx-auto">
-      <div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="text-center max-w-2xl mx-auto mb-16">
+      <div viewport={{ once: true }} variants={fadeUp} className="text-center max-w-2xl mx-auto mb-16">
         <span className="inline-block px-4 py-1.5 mb-5 rounded-full bg-teal-50 text-teal-700 text-xs font-bold uppercase tracking-widest border border-teal-100">IPD Features</span>
         <h2 className="text-4xl font-extrabold text-slate-900 mb-4">Complete ward control</h2>
         <p className="text-slate-500 text-lg">From admission to discharge, manage every aspect of the patient's stay without paper.</p>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {features.map((f, i) => (
-          <div key={f.title} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={i * 0.4} variants={fadeUp} className={`bg-slate-50 rounded-2xl p-7 border border-slate-100 hover:shadow-lg hover:-translate-y-0.5 transition-all ${f.wide ? "md:col-span-2" : ""}`}>
+          <div key={f.title} viewport={{ once: true }} custom={i * 0.4} variants={fadeUp} className={`bg-slate-50 rounded-2xl p-7 border border-slate-100 hover:shadow-lg hover:-translate-y-0.5 transition-all ${f.wide ? "md:col-span-2" : ""}`}>
             <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-5 bg-teal-50 text-teal-600">{f.icon}</div>
             <h3 className="text-lg font-bold text-slate-900 mb-2">{f.title}</h3>
             <p className="text-slate-500 text-sm leading-relaxed">{f.description}</p>
@@ -193,14 +193,14 @@ const ipdPlans = [
 const IPDPricing = () => (
   <section className="py-24 px-6 lg:px-8 bg-slate-50 border-y border-slate-100">
     <div className="max-w-5xl mx-auto">
-      <div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="text-center mb-14">
+      <div viewport={{ once: true }} variants={fadeUp} className="text-center mb-14">
         <span className="inline-block px-4 py-1.5 mb-5 rounded-full bg-teal-50 text-teal-700 text-xs font-bold uppercase tracking-widest border border-teal-100">Hospital / IPD Pricing</span>
         <h2 className="text-4xl font-extrabold text-slate-900 mb-3">Simple, transparent pricing</h2>
         <p className="text-slate-500">No per-bed charges. No hidden setup fees. Cancel anytime.</p>
       </div>
       <div className="grid md:grid-cols-3 gap-6 items-start">
         {ipdPlans.map((plan, i) => (
-          <div key={plan.name} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={i * 0.2} variants={fadeUp}
+          <div key={plan.name} viewport={{ once: true }} custom={i * 0.2} variants={fadeUp}
             className={`relative rounded-2xl p-8 ${plan.popular ? "bg-teal-600 text-white shadow-2xl shadow-teal-200 scale-105" : "bg-white border border-slate-200 shadow-sm"}`}>
             {plan.popular && (
               <span className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-white text-teal-600 text-xs font-extrabold shadow-lg">Most Popular</span>

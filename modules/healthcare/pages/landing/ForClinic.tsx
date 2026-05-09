@@ -130,7 +130,7 @@ export default function ForClinic() {
       `}</style>
 
       {/* ── SECTION 1: HERO & HOOK ───────────────────────────────────────────────── */}
-      <section ref={heroRef} className="relative min-h-[95vh] flex items-center pt-24 pb-20 overflow-hidden">
+      <section ref={heroRef} className="relative min-h-[95vh] flex items-center pt-6 pb-20 overflow-hidden">
         {/* Dynamic Background */}
         <div className="absolute inset-0 bg-gradient-to-br from-slate-50 via-sky-50/50 to-white z-0"></div>
         <div className="absolute top-[-10%] right-[-5%] w-[600px] h-[600px] rounded-full bg-sky-200/20 blur-[80px] pointer-events-none"></div>

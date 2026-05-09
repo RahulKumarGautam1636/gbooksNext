@@ -1,3 +1,5 @@
 'use client';
-import ProductLanding from '@/modules/healthcare/pages/landing';
-export default function Page() { return <ProductLanding />; }
+
+import ForClinic from "@/modules/healthcare/pages/landing/ForClinic";
+
+export default function Page() { return <ForClinic />; }

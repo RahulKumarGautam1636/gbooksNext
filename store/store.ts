@@ -1,5 +1,6 @@
 import { configureStore } from '@reduxjs/toolkit';
 import compCodeReducer, { appDataReducer, appLoadingReducer, appnReducer, cartReducer, companiesReducer, companyReducer, deptsReducer, isMobileReducer, loginReducer, membersReducer, menuReducer, modalsReducer, siteDataReducer, userReducer } from './slices/slices';
+import { useDispatch } from 'react-redux';
 // import { devToolsEnhancer } from '@redux-devtools/extension';
 // import { compose } from 'redux';
 
@@ -36,3 +37,5 @@ export default store;
 // Inferred types for TS
 export type RootState = ReturnType<typeof store.getState>;
 export type AppDispatch = typeof store.dispatch;
+
+export const useAppDispatch = useDispatch.withTypes<AppDispatch>();

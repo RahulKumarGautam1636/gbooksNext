@@ -473,10 +473,10 @@ const Login = () => {
         </div>
         <div className={`flex-1 p-4 sm:p-6 ${isDatePickerOpen ? "overflow-hidden" : "overflow-y-auto"}`}>
           <div className="flex mb-6 text-sm sm:text-base">
-            <button onClick={() => setActiveTab("login")} className={`flex-1 py-2 sm:py-3 px-4 sm:px-6 text-center font-medium rounded-l-lg transition-colors ${activeTab === "login" ? "bg-gradient-to-r to-secondary-500 from-primary-600 text-white" : "bg-gray-100 text-gray-600 hover:bg-gray-200"}`} >
+            <button onClick={() => setActiveTab("login")} className={`flex-1 py-2 sm:py-3 px-4 sm:px-6 text-center font-medium rounded-l-lg transition-colors ${activeTab === "login" ? "bg-gradient-to-r to-blue-500 from-sky-600 text-white" : "bg-gray-100 text-gray-600 hover:bg-gray-200"}`} >
               LOGIN
             </button>
-            <button onClick={() => setActiveTab("registration")} className={`flex-1 py-2 sm:py-3 px-4 sm:px-6 text-center font-medium rounded-r-lg transition-colors ${activeTab === "registration" ? "bg-gradient-to-r to-secondary-500 from-primary-600 text-white" : "bg-gray-100 text-gray-600 hover:bg-gray-200"}`} >
+            <button onClick={() => setActiveTab("registration")} className={`flex-1 py-2 sm:py-3 px-4 sm:px-6 text-center font-medium rounded-r-lg transition-colors ${activeTab === "registration" ? "bg-gradient-to-r to-blue-500 from-sky-600 text-white" : "bg-gray-100 text-gray-600 hover:bg-gray-200"}`} >
               REGISTRATION
             </button>
           </div>

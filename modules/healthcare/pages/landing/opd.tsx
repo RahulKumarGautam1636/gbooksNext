@@ -1,9 +1,11 @@
-// @ts-nocheck
-'use client';
+"use server"
 import React from "react";
 // import { motion } from "framer-motion";
 import { Calendar, UserPlus, FileText, Activity, Monitor, CreditCard, CheckCircle2 } from "lucide-react";
 import { Link } from "@/lib/router";
+import { addToCart } from "@/store/slices/slices";
+import { useDispatch } from "react-redux";
+import OPDPricing from "./delete";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const fadeUp: any = {
@@ -84,14 +86,14 @@ const features = [
 const OPDFeatures = () => (
   <section className="py-24 px-6 lg:px-8 bg-white">
     <div className="max-w-7xl mx-auto">
-      <div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="text-center max-w-2xl mx-auto mb-16">
+      <div className="text-center max-w-2xl mx-auto mb-16">
         <span className="inline-block px-4 py-1.5 mb-5 rounded-full bg-teal-50 text-teal-700 text-xs font-bold uppercase tracking-widest border border-teal-100">OPD Features</span>
         <h2 className="text-4xl font-extrabold text-slate-900 mb-4">Optimized for speed and care</h2>
         <p className="text-slate-500 text-lg">Handle high patient volumes without the chaos. Tools designed for busy front desks and doctors.</p>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {features.map((f, i) => (
-          <div key={f.title} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={i * 0.4} variants={fadeUp} className={`bg-slate-50 rounded-2xl p-7 border border-slate-100 hover:shadow-lg hover:-translate-y-0.5 transition-all ${f.wide ? "md:col-span-2" : ""}`}>
+          <div key={f.title} className={`bg-slate-50 rounded-2xl p-7 border border-slate-100 hover:shadow-lg hover:-translate-y-0.5 transition-all ${f.wide ? "md:col-span-2" : ""}`}>
             <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-5 bg-teal-50 text-teal-600">{f.icon}</div>
             <h3 className="text-lg font-bold text-slate-900 mb-2">{f.title}</h3>
             <p className="text-slate-500 text-sm leading-relaxed">{f.description}</p>
@@ -169,83 +171,12 @@ const PatientFlow = () => {
   );
 };
 
-const opdPlans = [
-  {
-    name: "Clinic",
-    price: "₹1,999",
-    period: "/month",
-    description: "For small clinics & polyclinics with up to 3 doctors.",
-    features: ["Up to 3 Doctors", "100 Patients/Day", "Smart Queue & Token", "E-Prescriptions", "Basic Billing", "Email Support"],
-    cta: "Start Free Trial",
-    popular: false,
-  },
-  {
-    name: "Hospital OPD",
-    price: "₹4,999",
-    period: "/month",
-    description: "For multi-specialty hospitals with high patient volumes.",
-    features: ["Unlimited Doctors", "Unlimited Patients", "Multi-Room Scheduling", "Vitals & EMR Integration", "Insurance Billing", "WhatsApp Reminders", "Priority Support"],
-    cta: "Start Free Trial",
-    popular: true,
-  },
-  {
-    name: "Enterprise",
-    price: "Custom",
-    period: "",
-    description: "For hospital chains and multi-branch OPD networks.",
-    features: ["Unlimited Branches", "Central Patient Registry", "Custom Workflows", "API & HIS Integration", "Analytics Dashboard", "Dedicated Account Manager", "24/7 Support"],
-    cta: "Contact Sales",
-    popular: false,
-  },
-];
-
-const OPDPricing = () => (
-  <section className="py-24 px-6 lg:px-8 bg-slate-50 border-y border-slate-100">
-    <div className="max-w-5xl mx-auto">
-      <div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="text-center mb-14">
-        <span className="inline-block px-4 py-1.5 mb-5 rounded-full bg-teal-50 text-teal-700 text-xs font-bold uppercase tracking-widest border border-teal-100">OPD Pricing</span>
-        <h2 className="text-4xl font-extrabold text-slate-900 mb-3">Simple, transparent pricing</h2>
-        <p className="text-slate-500">No setup fees. No per-patient charges. Cancel anytime.</p>
-      </div>
-      <div className="grid md:grid-cols-3 gap-6 items-start">
-        {opdPlans.map((plan, i) => (
-          <div key={plan.name} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={i * 0.2} variants={fadeUp}
-            className={`relative rounded-2xl p-8 ${plan.popular ? "bg-teal-600 text-white shadow-2xl shadow-teal-200 scale-105" : "bg-white border border-slate-200 shadow-sm"}`}>
-            {plan.popular && (
-              <span className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-white text-teal-600 text-xs font-extrabold shadow-lg">Most Popular</span>
-            )}
-            <h3 className={`font-extrabold text-xl mb-1 ${plan.popular ? "text-white" : "text-slate-900"}`}>{plan.name}</h3>
-            <p className={`text-xs mb-6 ${plan.popular ? "text-teal-100" : "text-slate-400"}`}>{plan.description}</p>
-            <div className="flex items-baseline gap-1 mb-7">
-              <span className={`text-4xl font-extrabold ${plan.popular ? "text-white" : "text-slate-900"}`}>{plan.price}</span>
-              {plan.period && <span className={`text-sm ${plan.popular ? "text-teal-100" : "text-slate-400"}`}>{plan.period}</span>}
-            </div>
-            <ul className="space-y-3 mb-8">
-              {plan.features.map((f) => (
-                <li key={f} className={`flex items-start gap-2.5 text-sm ${plan.popular ? "text-teal-50" : "text-slate-600"}`}>
-                  <CheckCircle2 className={`w-4 h-4 shrink-0 mt-0.5 ${plan.popular ? "text-white" : "text-teal-500"}`} />
-                  {f}
-                </li>
-              ))}
-            </ul>
-            <Link href={plan.cta === "Contact Sales" ? "/Partner" : "/Signup"}
-              className={`block w-full text-center py-3.5 rounded-xl font-bold text-sm transition-all ${plan.popular ? "bg-white text-teal-600 hover:bg-teal-50" : "bg-teal-600 text-white hover:bg-teal-700"}`}>
-              {plan.cta}
-            </Link>
-          </div>
-        ))}
-      </div>
-      <p className="text-center text-slate-400 text-sm mt-8">All plans include a 14-day free trial · No credit card required</p>
-    </div>
-  </section>
-);
-
 const OPDCTA = () => (
   <section className="py-24 mx-4 md:mx-12 lg:mx-24 mb-24">
     <div className="relative w-full rounded-[3rem] bg-teal-900 overflow-hidden shadow-2xl shadow-teal-900/40">
       <div className="absolute inset-0 opacity-20 pointer-events-none" style={{ backgroundImage: `linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(to right, rgba(255,255,255,0.1) 1px, transparent 1px)`, backgroundSize: "40px 40px" }} />
       <div className="container mx-auto px-6 py-24 relative z-10 text-center">
-        <div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.3 }}>
+        <div>
           <h2 className="text-white text-3xl md:text-5xl font-extrabold mb-6 tracking-tight">Ready to clear the lobby?</h2>
           <p className="text-teal-100 text-lg mb-10 max-w-2xl mx-auto">Implement Gbooks OPD module today and reduce patient wait times by up to 40%.</p>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
@@ -258,7 +189,7 @@ const OPDCTA = () => (
   </section>
 );
 
-export default function OPDPage() {
+export default async function OPDPage() {
   return (
     <main className="bg-white min-h-screen">
       <OPDHero />

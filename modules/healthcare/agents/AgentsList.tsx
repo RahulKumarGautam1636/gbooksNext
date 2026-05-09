@@ -131,7 +131,7 @@ export default function AgentsList() {
           ) : (
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {filtered?.map((agent, index) => (      // filtered
-                <AgentCard key={agent.AutoId} partner={agent} index={index} />
+                <AgentCard key={index} partner={agent} index={index} />
               ))}
             </div>
           )
@@ -164,7 +164,7 @@ function AgentCard({ partner, index }) {
 
   return (
     <Link
-      to={`/agents/${partner.EncCompanyId}`}
+      to={`/agents/${encodeURIComponent(partner.EncCompanyId)}`}
       className={`group relative bg-white rounded-2xl ring-1 ring-slate-200 ${accent.ring} hover:shadow-xl hover:-translate-y-0.5 transition-all overflow-hidden`}
     >
       <div className={`h-1.5 w-full bg-linear-to-r ${accent.bar}`} />

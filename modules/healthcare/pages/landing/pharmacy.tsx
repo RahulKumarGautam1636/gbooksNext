@@ -10,7 +10,7 @@ const fadeUp: any = {
 };
 
 const PharmacyHero = () => (
-  <section className="relative pt-32 pb-24 px-6 lg:px-24 bg-white overflow-hidden min-h-[90vh] flex items-center">
+  <section className="relative pt-6 pb-10 px-6 lg:px-24 bg-white overflow-hidden min-h-[90vh] flex items-center">
     <div className="absolute inset-0 z-0 pointer-events-none">
       <div className="absolute inset-0 opacity-[0.3]" style={{ backgroundImage: `linear-gradient(#2dd4bf 1px, transparent 1px), linear-gradient(to right, #2dd4bf 1px, transparent 1px)`, backgroundSize: "40px 40px" }} />
       <div className="absolute top-0 right-0 w-175 h-175 bg-orange-50/80 rounded-full blur-3xl -translate-y-1/4 translate-x-1/3" />

@@ -6,11 +6,13 @@ import { setModal } from '@/store/slices/slices';
 
 import { hasAccess, logOut, uType } from '@/components/utils';
 import { Activity, Menu, X, Phone, Mail, MapPin, Sun, Moon, User, Users, Calendar, ShoppingCart, LogOut, ChevronDown, Droplet, Stethoscope, Handshake, Contact } from 'lucide-react';
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
+import SecondNavbar from '@/modules/shared/layouts/secondNavbar';
 
 export default function PatientsLayout() {
 
     const [userMenu, setUserMenu] = useState(false);
+    const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const isLoggedIn = useSelector((i: RootState) => i.isLoggedIn)
     const compCode = useSelector((i: RootState) => i.compCode)
     const user = useSelector((i: RootState) => i.user)
@@ -23,6 +25,19 @@ export default function PatientsLayout() {
       setLoginMenu(true)
       // dispatch(setModal({ name: "LOGIN", state: true, data: { type: uType.PATIENT } }));
     }
+
+    const [hidden, setHidden] = useState(false);
+    const lastY = useRef(0);
+
+    useEffect(() => {
+      const onScroll = () => {
+        const y = window.scrollY;
+        setHidden(y > lastY.current && y > 60);
+        lastY.current = y;
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      return () => window.removeEventListener('scroll', onScroll);
+    }, []);
 
     const LoginMenu = ({ setActive }: { setActive: (active: boolean) => void }) => {
   
@@ -107,7 +122,8 @@ export default function PatientsLayout() {
     }
 
   return (
-    <nav className="sticky top-0 z-50 w-full bg-white/80 backdrop-blur-md border-b border-slate-200">
+    <div className={`sticky top-0 z-50 transition-transform duration-300 ${hidden ? '-translate-y-20' : 'translate-y-0'}`}>
+    <nav className="w-full bg-white/80 backdrop-blur-md border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
           {/* Logo */}
@@ -143,7 +159,7 @@ export default function PatientsLayout() {
             ) : (
               <div className="relative inline-block text-left">
                 <div className='flex gap-2 items-center' onClick={() => setUserMenu(true)}>
-                  <Link to={"#"} className="w-11 h-11 bg-primary-900 rounded-full flex items-center justify-center shadow-sm cursor-pointer hover:bg-primary-800 transition">
+                  <Link to={"#"} className="w-11 h-11 bg-blue-900 rounded-full flex items-center justify-center shadow-sm cursor-pointer hover:bg-primary-800 transition">
                     <User className="h-6 w-6 text-white" />
                   </Link>
                   <div>
@@ -159,12 +175,60 @@ export default function PatientsLayout() {
 
           {/* Mobile Menu Button */}
           <div className="md:hidden flex items-center">
-            <button className="text-slate-600">
-              <Menu className="w-6 h-6" />
+            <button onClick={() => setMobileMenuOpen((i) => !i)} className="text-slate-600">
+              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
           </div>
         </div>
+
+        {mobileMenuOpen && (
+          <div className="md:hidden border-t border-slate-200 bg-white py-3 space-y-1">
+            <Link to="/clinics?page=Clinics" className="block px-2 py-2 text-sm font-medium text-slate-700" onClick={() => setMobileMenuOpen(false)}>
+              Find Clinic
+            </Link>
+            <Link to="/doctors?page=INTDOCT" className="block px-2 py-2 text-sm font-medium text-slate-700" onClick={() => setMobileMenuOpen(false)}>
+              Find Doctors
+            </Link>
+            <Link to="/investigation" className="block px-2 py-2 text-sm font-medium text-slate-700" onClick={() => setMobileMenuOpen(false)}>
+              Book Lab Test
+            </Link>
+            <Link to="/agents" className="block px-2 py-2 text-sm font-medium text-slate-700" onClick={() => setMobileMenuOpen(false)}>
+              For Providers
+            </Link>
+
+            <div className="pt-2 border-t border-slate-200">
+              {!isLoggedIn ? (
+                <button
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    dispatch(setModal({ name: 'LOGIN', state: true, data: { type: uType.PATIENT } }));
+                  }}
+                  className="w-full text-left px-2 py-2 text-sm font-semibold text-primary-700"
+                >
+                  Login
+                </button>
+              ) : (
+                <>
+                  <Link to="/profile" className="block px-2 py-2 text-sm font-medium text-slate-700" onClick={() => setMobileMenuOpen(false)}>
+                    Profile
+                  </Link>
+                  <button
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      logOut(navigate, compCode);
+                    }}
+                    className="w-full text-left px-2 py-2 text-sm font-medium text-slate-700"
+                  >
+                    Logout
+                  </button>
+                </>
+              )}
+            </div>
+          </div>
+        )}
       </div>
     </nav>
+    <SecondNavbar />
+    </div>
   );
 }

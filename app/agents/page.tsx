@@ -1,3 +1,5 @@
 'use client';
-import AgentsList from '@/modules/healthcare/agents/AgentsList';
-export default function Page() { return <AgentsList />; }
+
+import PartnerPage from "@/modules/healthcare/agents";
+
+export default function Page() { return <PartnerPage />; }
